@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portifólio de Miguel Batista - Retrô Metálico</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Trebuchet MS", "Lucida Grande", Verdana, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #8E969D;
+            background-image: 
+                radial-gradient(#A9B0B7 15%, transparent 16%),
+                radial-gradient(#6E757C 15%, transparent 16%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            color: #000;
+            padding: 20px 10px;
+            min-height: 100vh;
+        }
+
+        /* Estrutura Principal com Espaço para os 2 Banners Laterais Grandes */
+        .page-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 20px;
+            max-width: 1550px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Colunas de Banners Laterais Estendidos sem Borda */
+        .ads-column {
+            width: 220px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 1100px) {
+            .ads-column {
+                display: none;
+            }
+        }
+
+        /* Banner Estilo Letreiro sem Borda e com Efeito Hover 3D de Flutuação */
+        .ad-banner-box {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, filter 0.25s ease;
+            position: relative;
+        }
+
+        .ad-banner-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            filter: drop-shadow(0px 12px 18px rgba(0, 0, 0, 0.5));
+            z-index: 10;
+        }
+
+        .ad-header {
+            background: #222222;
+            color: #00FFCC;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            padding: 6px 0;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .ad-image-slot {
+            width: 100%;
+            flex-grow: 1;
+            min-height: 600px;
+            background: #111;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #AAA;
+            font-size: 11px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ad-image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Container Centralizado Metálico */
+        .main-wrapper {
+            flex-grow: 1;
+            max-width: 1050px;
+            background: #C0C0C0;
+            border: 4px solid;
+            border-color: #FFFFFF #404040 #404040 #FFFFFF;
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.6);
+        }
+
+        /* Topo Metálico 3D */
+        .top-banner {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D8D8D8 30%, #A8A8A8 70%, #808080 100%);
+            border-bottom: 3px solid #404040;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-box {
+            background: linear-gradient(180deg, #404040 0%, #1A1A1A 100%);
+            color: #00ccff;
+            border: 2px solid;
+            border-color: #FFFFFF #000 #000 #FFFFFF;
+            padding: 6px 14px;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0px 0px 4px #00FFCC;
+        }
+
+        .header-sticker-slot {
+            width: 70px;
+            height: 50px;
+            border: 2px inset #FFF;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 9px;
+            color: #AAA;
+        }
+        .header-sticker-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .site-title {
+            color: #111;
+            font-size: 20px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0px #FFF;
+            text-align: center;
+        }
+
+        /* Navegação */
+        .nav-bar {
+            background: #B0B0B0;
+            border-bottom: 3px solid #505050;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-retro {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D4D0C8 60%, #A0A0A0 100%);
+            border: 2px solid;
+            border-color: #FFFFFF #404040 #404040 #FFFFFF;
+            box-shadow: 2px 2px 0px #000;
+            padding: 6px 14px;
+            font-weight: bold;
+            font-size: 12px;
+            color: #000;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-retro:active {
+            border-color: #404040 #FFFFFF #FFFFFF #404040;
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        .btn-retro.primary {
+            background: linear-gradient(180deg, #E6F2FF 0%, #99C2FF 60%, #4D94FF 100%);
+            color: #000066;
+        }
+
+        /* Layout Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Painéis Metálicos */
+        .panel-box {
+            background: #D4D0C8;
+            border: 2px solid;
+            border-color: #FFFFFF #404040 #404040 #FFFFFF;
+            box-shadow: 3px 3px 0px #000;
+            margin-bottom: 15px;
+        }
+
+        .panel-header {
+            background: linear-gradient(90deg, #5A6B7C 0%, #8A9BAE 100%);
+            color: #FFF;
+            font-weight: bold;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-bottom: 2px solid #303030;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .panel-body {
+            padding: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 6px;
+            border: 2px inset #FFF;
+            background: #FFF;
+            font-size: 12px;
+        }
+
+        /* Poster Principal */
+        .poster-box {
+            border: 3px inset #FFF;
+            background: #111;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #AAA;
+            font-size: 12px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .poster-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Sidebar - Imagem Única */
+        .drawing-box-single {
+            border: 2px inset #FFF;
+            background: #111;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #AAA;
+            font-size: 10px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .drawing-box-single img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Turmas e Cards */
+        .folder-card {
+            background: #E6E6E6;
+            border: 2px solid;
+            border-color: #FFFFFF #505050 #505050 #FFFFFF;
+            box-shadow: 4px 4px 0px #000;
+            margin-bottom: 15px;
+        }
+
+        .folder-header {
+            background: linear-gradient(180deg, #E0E0E0 0%, #B8B8B8 100%);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 2px solid #606060;
+            user-select: none;
+        }
+
+        .folder-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .folder-badge {
+            background: #404040;
+            color: #FFF;
+            font-size: 10px;
+            padding: 2px 6px;
+            border: 1px solid #FFF;
+        }
+
+        .folder-content {
+            padding: 15px;
+        }
+
+        .folder-content.collapsed {
+            display: none;
+        }
+
+        /* Cards de Anexo */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .work-card {
+            background: #FFFFFF;
+            border: 2px inset #D4D0C8;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .work-type-tag {
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 2px 5px;
+            background: #D8D8D8;
+            border: 1px solid #777;
+            display: inline-block;
+            margin-bottom: 5px;
+            width: fit-content;
+        }
+
+        .work-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #000080;
+            margin-bottom: 4px;
+        }
+
+        .work-desc {
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .timestamp-stamp {
+            font-size: 9px;
+            color: #555;
+            background: #F0F0F0;
+            border: 1px dashed #999;
+            padding: 2px 4px;
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        .work-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dotted #AAA;
+        }
+
+        .classic-link {
+            color: #0000FF;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* Galeria do Rodapé */
+        .footer-gallery {
+            background: #B0B0B0;
+            border-top: 2px solid #505050;
+            padding: 8px 15px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        .footer-img-slot {
+            width: 60px;
+            height: 45px;
+            border: 2px inset #FFF;
+            background: #222;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #888;
+        }
+        .footer-img-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Modais Retrô */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal-overlay.hidden {
+            display: none !important;
+        }
+
+        .modal-window {
+            background: #C0C0C0;
+            border: 3px solid;
+            border-color: #FFFFFF #303030 #303030 #FFFFFF;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 6px 6px 15px rgba(0,0,0,0.6);
+        }
+
+        .modal-title-bar {
+            background: linear-gradient(90deg, #404040 0%, #707070 100%);
+            color: #FFF;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 5px;
+            border: 2px inset #FFF;
+            background: #FFF;
+            font-size: 12px;
+        }
+
+        .form-group.hidden {
+            display: none !important;
+        }
+
+        /* Rodapé Final */
+        .footer-bar {
+            background: #A0A0A0;
+            border-top: 2px solid #404040;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #222;
+        }
+
+        .visitor-counter {
+            background: #000;
+            color: #00FF00;
+            font-family: "Courier New", monospace;
+            padding: 2px 6px;
+            border: 2px inset #FFF;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <!-- Banner Esquerdo Estilo Letreiro sem Borda -->
+        <aside class="ads-column">
+            <div class="ad-banner-box" onclick="openImageModalWithPos('adLeft')">
+                <div class="ad-header"></div>
+                <div class="ad-image-slot" id="adLeft"><span>[Clique para adicionar imagem]</span></div>
+            </div>
+        </aside>
+
+        <!-- Container Principal Metálico Centralizado -->
+        <div class="main-wrapper">
+            <!-- Topo Metálico -->
+            <header class="top-banner">
+                <div class="logo-box">PORTIFÓLIO</div>
+                <div class="site-title">ARQUIVO DE TRABALHOS ESCOLARES</div>
+                <div class="header-sticker-slot" id="headerSticker">
+                    <span>[Logo]</span>
+                </div>
+                <div>
+                    <button class="btn-retro primary" onclick="openClassModal()">+ Adicionar Turma</button>
+                </div>
+            </header>
+
+            <!-- Navegação Centralizada -->
+            <nav class="nav-bar">
+                <button class="btn-retro" onclick="openClassModal()">📂 Nova Turma</button>
+                <button class="btn-retro" onclick="openAttachModal()">📎 Anexar Trabalho</button>
+                <button class="btn-retro" onclick="openImageModal()">🎨 Gerenciar Imagens</button>
+                <button class="btn-retro" onclick="expandAllFolders()">▼ Abrir Todas</button>
+                <button class="btn-retro" onclick="collapseAllFolders()">▲ Fechar Todas</button>
+            </nav>
+
+            <!-- Grid Principal -->
+            <div class="content-grid">
+                <!-- Sidebar Interna -->
+                <aside>
+                    <div class="panel-box">
+                        <div class="panel-header">🔍 Buscar Trabalhos</div>
+                        <div class="panel-body search-box">
+                            <input type="text" id="searchInput" placeholder="Pesquisar..." oninput="filterContent()">
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header"></div>
+                        <div class="panel-body">
+                            <div class="drawing-box-single" id="sideImgSingle">
+                                <span>[Sem imagem definida]</span>
+                            </div>
+                            <button class="btn-retro" style="width:100%; margin-top:8px; font-size:10px;" onclick="openImageModalWithPos('sideSingle')">+ Alterar Imagem</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header">📊 Estatísticas</div>
+                        <div class="panel-body" style="font-size:11px;">
+                            <p style="margin-bottom:4px;">Turmas: <strong id="statClasses">0</strong></p>
+                            <p>Anexos: <strong id="statItems">0</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header">📌 Turmas Rápidas</div>
+                        <div class="panel-body" id="quickNavList"></div>
+                    </div>
+                </aside>
+
+                <!-- Conteúdo Principal -->
+                <main>
+                    <!-- Pastas de Turmas -->
+                    <div id="foldersContainer"></div>
+
+                    <!-- Poster Principal em Destaque na Parte Inferior -->
+                    <div class="panel-box">
+                        <div class="panel-header"></div>
+                        <div class="panel-body" style="padding:8px;">
+                            <div class="poster-box" id="mainPoster" onclick="openImageModalWithPos('poster')" style="cursor:pointer;">
+                                <span>[Poster Principal - Clique para Alterar]</span>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <!-- Galeria do Rodapé -->
+            <div class="footer-gallery">
+                <span style="font-size:10px; font-weight:bold;">STICKERS:</span>
+                <div class="footer-img-slot" id="footImg1" onclick="openImageModalWithPos('foot1')" style="cursor:pointer;"><span>[Img 1]</span></div>
+                <div class="footer-img-slot" id="footImg2" onclick="openImageModalWithPos('foot2')" style="cursor:pointer;"><span>[Img 2]</span></div>
+                <div class="footer-img-slot" id="footImg3" onclick="openImageModalWithPos('foot3')" style="cursor:pointer;"><span>[Img 3]</span></div>
+            </div>
+
+            <!-- Rodapé Final -->
+            <footer class="footer-bar">
+                <div>Portfólio Web 2.0</div>
+                <div>Acessos: <span class="visitor-counter">007412</span></div>
+            </footer>
+        </div>
+
+        <!-- Banner Direito Estilo Letreiro sem Borda -->
+        <aside class="ads-column">
+            <div class="ad-banner-box" onclick="openImageModalWithPos('adRight')">
+                <div class="ad-header"></div>
+                <div class="ad-image-slot" id="adRight"><span>[Clique para adicionar imagem]</span></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal Nova Turma -->
+    <div class="modal-overlay hidden" id="classModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>➕ Criar Nova Turma</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeClassModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleCreateClass(event)">
+                    <div class="form-group">
+                        <label for="classNameInput">Nome da Turma:</label>
+                        <input type="text" id="classNameInput" placeholder="Ex: BackEnd 2026" required>
+                    </div>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button type="submit" class="btn-retro primary">Salvar Turma</button>
+                        <button type="button" class="btn-retro" onclick="closeClassModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Anexar Trabalhos -->
+    <div class="modal-overlay hidden" id="attachModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>📎 Anexar Arquivo ou Link</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeAttachModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="attachForm" onsubmit="handleCreateAttach(event)">
+                    <div class="form-group">
+                        <label for="attachClassSelect">Selecione a Turma:</label>
+                        <select id="attachClassSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachTitleInput">Título do Trabalho:</label>
+                        <input type="text" id="attachTitleInput" placeholder="Ex: Exercício REST API" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachTypeSelect">Tipo de Anexo:</label>
+                        <select id="attachTypeSelect" onchange="toggleAttachTypeInput()">
+                            <option value="link">Link / URL Externa</option>
+                            <option value="file">Arquivo Local</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="linkGroup">
+                        <label for="attachUrlInput">URL do Link:</label>
+                        <input type="url" id="attachUrlInput" placeholder="https://...">
+                    </div>
+                    <div class="form-group hidden" id="fileGroup">
+                        <label for="attachFileInput">Selecione o Ficheiro:</label>
+                        <input type="file" id="attachFileInput">
+                    </div>
+                    <div class="form-group">
+                        <label for="attachDescInput">Descrição:</label>
+                        <textarea id="attachDescInput" rows="2" placeholder="Resumo..."></textarea>
+                    </div>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button type="submit" class="btn-retro primary">Anexar</button>
+                        <button type="button" class="btn-retro" onclick="closeAttachModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Gerenciar Imagens -->
+    <div class="modal-overlay hidden" id="imageModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>🎨 Adicionar / Alterar Imagem</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeImageModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleSaveImage(event)">
+                    <div class="form-group">
+                        <label for="imagePositionSelect">Local da Imagem:</label>
+                        <select id="imagePositionSelect">
+                            <option value="poster">Poster Principal (Destaque Inferior)</option>
+                            <option value="adLeft">Banner Esquerdo (Letreiro)</option>
+                            <option value="adRight">Banner Direito (Letreiro)</option>
+                            <option value="sideSingle">Sidebar (Lateral Única)</option>
+                            <option value="header">Topo (Logotipo)</option>
+                            <option value="foot1">Rodapé - Sticker 1</option>
+                            <option value="foot2">Rodapé - Sticker 2</option>
+                            <option value="foot3">Rodapé - Sticker 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="imageSourceType">Origem da Imagem:</label>
+                        <select id="imageSourceType" onchange="toggleImageSourceInput()">
+                            <option value="upload">Upload de Arquivo (Computador)</option>
+                            <option value="url">URL da Internet</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="imgUploadGroup">
+                        <label for="imageFileInput">Selecione a Imagem:</label>
+                        <input type="file" id="imageFileInput" accept="image/*">
+                    </div>
+                    <div class="form-group hidden" id="imgUrlGroup">
+                        <label for="imageUrlInput">URL da Imagem:</label>
+                        <input type="url" id="imageUrlInput" placeholder="https://...">
+                    </div>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button type="submit" class="btn-retro primary">Salvar Imagem</button>
+                        <button type="button" class="btn-retro" onclick="closeImageModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_DATA = [
+            {
+                id: 'backend-2026',
+                name: 'BackEnd 2026',
+                collapsed: false,
+                items: [
+                    {
+                        id: 'item-1',
+                        title: 'API em Node.js',
+                        type: 'link',
+                        url: 'https://github.com',
+                        desc: 'Trabalho inicial de servidores.',
+                        timestamp: '05/11/2026 às 11:30'
+                    }
+                ]
+            }
+        ];
+
+        let state = DEFAULT_DATA;
+        let imagesState = {};
+
+        // Carregamento Seguro do localStorage
+        try {
+            const savedState = localStorage.getItem('portfolio_metallic_data');
+            if (savedState) state = JSON.parse(savedState);
+            const savedImages = localStorage.getItem('portfolio_images_data');
+            if (savedImages) imagesState = JSON.parse(savedImages);
+        } catch (e) {
+            console.error("Erro ao carregar dados do localStorage:", e);
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('portfolio_metallic_data', JSON.stringify(state));
+            } catch (e) {
+                console.error("Erro ao salvar dados:", e);
+            }
+            render();
+        }
+
+        function saveImagesData() {
+            try {
+                localStorage.setItem('portfolio_images_data', JSON.stringify(imagesState));
+            } catch (e) {
+                console.error("Erro ao salvar imagens:", e);
+            }
+            renderImages();
+        }
+
+        function formatCurrentDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            return `${day}/${month}/${year} às ${hours}:${minutes}`;
+        }
+
+        function renderImages() {
+            const slots = {
+                poster: document.getElementById('mainPoster'),
+                sideSingle: document.getElementById('sideImgSingle'),
+                header: document.getElementById('headerSticker'),
+                adLeft: document.getElementById('adLeft'),
+                adRight: document.getElementById('adRight'),
+                foot1: document.getElementById('footImg1'),
+                foot2: document.getElementById('footImg2'),
+                foot3: document.getElementById('footImg3')
+            };
+
+            for (let pos in slots) {
+                if (slots[pos] && imagesState[pos]) {
+                    slots[pos].innerHTML = `<img src="${imagesState[pos]}" alt="${pos}">`;
+                }
+            }
+        }
+
+        function render() {
+            const container = document.getElementById('foldersContainer');
+            const quickNav = document.getElementById('quickNavList');
+            const searchInput = document.getElementById('searchInput');
+            const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
+            
+            if (container) container.innerHTML = '';
+            if (quickNav) quickNav.innerHTML = '';
+
+            let totalItems = 0;
+            renderImages();
+
+            state.forEach(folder => {
+                totalItems += folder.items.length;
+
+                if (quickNav) {
+                    const qLink = document.createElement('div');
+                    qLink.style.fontSize = '11px';
+                    qLink.style.marginBottom = '3px';
+                    qLink.innerHTML = `<span class="classic-link" onclick="scrollToFolder('${folder.id}')">📁 ${folder.name}</span> (${folder.items.length})`;
+                    quickNav.appendChild(qLink);
+                }
+
+                const filteredItems = folder.items.filter(item => 
+                    item.title.toLowerCase().includes(searchVal) || 
+                    item.desc.toLowerCase().includes(searchVal)
+                );
+
+                if (searchVal && filteredItems.length === 0 && !folder.name.toLowerCase().includes(searchVal)) {
+                    return;
+                }
+
+                if (container) {
+                    const folderCard = document.createElement('div');
+                    folderCard.className = 'folder-card';
+                    folderCard.id = `folder-${folder.id}`;
+
+                    folderCard.innerHTML = `
+                        <div class="folder-header" onclick="toggleFolder('${folder.id}')">
+                            <div class="folder-title">
+                                <span>${folder.collapsed ? '📁' : '📂'}</span>
+                                <span>${folder.name}</span>
+                                <span class="folder-badge">${folder.items.length} anexo(s)</span>
+                            </div>
+                            <div>
+                                <button class="btn-retro" style="font-size:9px; padding:2px 5px;" onclick="event.stopPropagation(); openAttachModal('${folder.id}')">+ Anexar</button>
+                                <button class="btn-retro" style="font-size:9px; padding:2px 5px; color:red;" onclick="event.stopPropagation(); deleteFolder('${folder.id}')">✕</button>
+                                <span style="font-size:11px; font-weight:bold; margin-left:6px;">${folder.collapsed ? '[+]' : '[-]'}</span>
+                            </div>
+                        </div>
+                        <div class="folder-content ${folder.collapsed ? 'collapsed' : ''}">
+                            ${filteredItems.length === 0 ? '<p style="font-size:11px; color:#666;">Sem documentos nesta turma.</p>' : ''}
+                            <div class="works-grid">
+                                ${filteredItems.map(item => `
+                                    <div class="work-card">
+                                        <div>
+                                            <span class="work-type-tag">${item.type === 'link' ? '🔗 Link' : '📄 Arquivo'}</span>
+                                            <div class="work-title">${escapeHtml(item.title)}</div>
+                                            <div class="work-desc">${escapeHtml(item.desc || 'Sem descrição.')}</div>
+                                        </div>
+                                        <div>
+                                            <div class="timestamp-stamp">
+                                                🕒 Add: ${item.timestamp}
+                                            </div>
+                                            <div class="work-actions">
+                                                ${item.type === 'link' ? 
+                                                    `<a href="${escapeHtml(item.url)}" target="_blank" class="classic-link">Acessar ↗</a>` : 
+                                                    `<a href="${item.fileData || '#'}" download="${escapeHtml(item.fileName || 'arquivo')}" class="classic-link">Baixar ⬇</a>`
+                                                }
+                                                <button class="btn-retro" style="font-size:9px; color:red; padding:1px 4px;" onclick="deleteItem('${folder.id}', '${item.id}')">Excluir</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(folderCard);
+                }
+            });
+
+            const statClasses = document.getElementById('statClasses');
+            const statItems = document.getElementById('statItems');
+            if (statClasses) statClasses.textContent = state.length;
+            if (statItems) statItems.textContent = totalItems;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /* Funções de Turmas */
+        function toggleFolder(folderId) {
+            const folder = state.find(f => f.id === folderId);
+            if (folder) {
+                folder.collapsed = !folder.collapsed;
+                saveData();
+            }
+        }
+
+        function expandAllFolders() {
+            state.forEach(f => f.collapsed = false);
+            saveData();
+        }
+
+        function collapseAllFolders() {
+            state.forEach(f => f.collapsed = true);
+            saveData();
+        }
+
+        function openClassModal() {
+            document.getElementById('classModal').classList.remove('hidden');
+        }
+
+        function closeClassModal() {
+            document.getElementById('classModal').classList.add('hidden');
+            document.getElementById('classNameInput').value = '';
+        }
+
+        function handleCreateClass(e) {
+            e.preventDefault();
+            const name = document.getElementById('classNameInput').value.trim();
+            if (name) {
+                state.push({
+                    id: 'folder-' + Date.now(),
+                    name: name,
+                    collapsed: false,
+                    items: []
+                });
+                saveData();
+                closeClassModal();
+            }
+        }
+
+        function deleteFolder(folderId) {
+            if (confirm('Apagar esta turma?')) {
+                state = state.filter(f => f.id !== folderId);
+                saveData();
+            }
+        }
+
+        /* Funções de Anexo */
+        function openAttachModal(targetFolderId = null) {
+            const select = document.getElementById('attachClassSelect');
+            select.innerHTML = '';
+            state.forEach(f => {
+                const opt = document.createElement('option');
+                opt.value = f.id;
+                opt.textContent = f.name;
+                if (targetFolderId && f.id === targetFolderId) opt.selected = true;
+                select.appendChild(opt);
+            });
+            document.getElementById('attachModal').classList.remove('hidden');
+        }
+
+        function closeAttachModal() {
+            document.getElementById('attachModal').classList.add('hidden');
+            document.getElementById('attachForm').reset();
+            toggleAttachTypeInput();
+        }
+
+        function toggleAttachTypeInput() {
+            const type = document.getElementById('attachTypeSelect').value;
+            if (type === 'link') {
+                document.getElementById('linkGroup').classList.remove('hidden');
+                document.getElementById('fileGroup').classList.add('hidden');
+            } else {
+                document.getElementById('linkGroup').classList.add('hidden');
+                document.getElementById('fileGroup').classList.remove('hidden');
+            }
+        }
+
+        function handleCreateAttach(e) {
+            e.preventDefault();
+            const folderId = document.getElementById('attachClassSelect').value;
+            const title = document.getElementById('attachTitleInput').value.trim();
+            const type = document.getElementById('attachTypeSelect').value;
+            const desc = document.getElementById('attachDescInput').value.trim();
+            const timestamp = formatCurrentDateTime();
+
+            const folder = state.find(f => f.id === folderId);
+            if (!folder) return;
+
+            if (type === 'link') {
+                const url = document.getElementById('attachUrlInput').value.trim();
+                folder.items.push({
+                    id: 'item-' + Date.now(),
+                    title,
+                    type: 'link',
+                    url,
+                    desc,
+                    timestamp
+                });
+                saveData();
+                closeAttachModal();
+            } else {
+                const fileInput = document.getElementById('attachFileInput');
+                const file = fileInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        folder.items.push({
+                            id: 'item-' + Date.now(),
+                            title,
+                            type: 'file',
+                            fileName: file.name,
+                            fileData: evt.target.result,
+                            desc,
+                            timestamp
+                        });
+                        saveData();
+                        closeAttachModal();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Selecione um arquivo para carregar.');
+                }
+            }
+        }
+
+        function deleteItem(folderId, itemId) {
+            const folder = state.find(f => f.id === folderId);
+            if (folder) {
+                folder.items = folder.items.filter(i => i.id !== itemId);
+                saveData();
+            }
+        }
+
+        /* Funções de Gerenciamento de Imagens */
+        function openImageModal() {
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+
+        function openImageModalWithPos(posName) {
+            const select = document.getElementById('imagePositionSelect');
+            if (select) select.value = posName;
+            openImageModal();
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+
+        function toggleImageSourceInput() {
+            const type = document.getElementById('imageSourceType').value;
+            if (type === 'upload') {
+                document.getElementById('imgUploadGroup').classList.remove('hidden');
+                document.getElementById('imgUrlGroup').classList.add('hidden');
+            } else {
+                document.getElementById('imgUploadGroup').classList.add('hidden');
+                document.getElementById('imgUrlGroup').classList.remove('hidden');
+            }
+        }
+
+        function handleSaveImage(e) {
+            e.preventDefault();
+            const pos = document.getElementById('imagePositionSelect').value;
+            const sourceType = document.getElementById('imageSourceType').value;
+
+            if (sourceType === 'url') {
+                const url = document.getElementById('imageUrlInput').value.trim();
+                if (url) {
+                    imagesState[pos] = url;
+                    saveImagesData();
+                    closeImageModal();
+                }
+            } else {
+                const fileInput = document.getElementById('imageFileInput');
+                const file = fileInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        imagesState[pos] = evt.target.result;
+                        saveImagesData();
+                        closeImageModal();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        function filterContent() {
+            render();
+        }
+
+        function scrollToFolder(folderId) {
+            const el = document.getElementById(`folder-${folderId}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Renderização inicial
+        render();
+    </script>
+</body>
+</html>file:///C:/Back%20End-2%20ano/3%20Trimestre/portif%C3%B3lio5.html
