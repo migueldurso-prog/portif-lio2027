@@ -24,81 +24,15 @@
             min-height: 100vh;
         }
 
-        /* Estrutura Principal com Espaço para os 2 Banners Laterais Grandes */
+        /* Estrutura Principal */
         .page-container {
             display: flex;
             justify-content: center;
-            align-items: stretch;
+            align-items: flex-start;
             gap: 20px;
-            max-width: 1550px;
+            max-width: 1450px;
             margin: 0 auto;
             position: relative;
-        }
-
-        /* Colunas de Banners Laterais Estendidos sem Borda */
-        .ads-column {
-            width: 220px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        @media (max-width: 1100px) {
-            .ads-column {
-                display: none;
-            }
-        }
-
-        /* Banner Estilo Letreiro sem Borda e com Efeito Hover 3D de Flutuação */
-        .ad-banner-box {
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 0;
-            cursor: pointer;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s ease, filter 0.25s ease;
-            position: relative;
-        }
-
-        .ad-banner-box:hover {
-            transform: translateY(-8px) scale(1.02);
-            filter: drop-shadow(0px 12px 18px rgba(0, 0, 0, 0.5));
-            z-index: 10;
-        }
-
-        .ad-header {
-            background: #222222;
-            color: #00FFCC;
-            font-size: 11px;
-            font-weight: bold;
-            text-align: center;
-            padding: 6px 0;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .ad-image-slot {
-            width: 100%;
-            flex-grow: 1;
-            min-height: 600px;
-            background: #111;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #AAA;
-            font-size: 11px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .ad-image-slot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
         }
 
         /* Container Centralizado Metálico */
@@ -109,6 +43,67 @@
             border: 4px solid;
             border-color: #FFFFFF #404040 #404040 #FFFFFF;
             box-shadow: 10px 10px 25px rgba(0,0,0,0.6);
+        }
+
+        /* Coluna Lateral Direita - Minigame Tamagotchi */
+        .game-sidebar {
+            width: 344px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 20px;
+            transition: all 0.25s ease;
+        }
+
+        .game-sidebar.collapsed {
+            display: none;
+        }
+
+        .tamagotchi-frame {
+            background: #C0C0C0;
+            border: 4px solid;
+            border-color: #FFFFFF #404040 #404040 #FFFFFF;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tamagotchi-header {
+            background: linear-gradient(90deg, #5A6B7C 0%, #8A9BAE 100%);
+            color: #FFF;
+            font-weight: bold;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-bottom: 2px solid #303030;
+            text-shadow: 1px 1px 1px #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tamagotchi-screen-wrapper {
+            padding: 8px;
+            background: #808080;
+        }
+
+        .tamagotchi-iframe {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: 320px;
+            border: 3px inset #FFF;
+            display: block;
+            background: #a3ad8f;
+        }
+
+        @media (max-width: 1180px) {
+            .page-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .game-sidebar {
+                width: 100%;
+                max-width: 420px;
+                position: static;
+            }
         }
 
         /* Topo Metálico 3D */
@@ -146,6 +141,7 @@
             overflow: hidden;
             font-size: 9px;
             color: #AAA;
+            cursor: pointer;
         }
         .header-sticker-slot img {
             width: 100%;
@@ -423,6 +419,45 @@
             object-fit: cover;
         }
 
+        /* Grid de Imagens Salvas na Galeria Pop-up */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+            background: #FFF;
+            border: 2px inset #FFF;
+        }
+
+        .gallery-item {
+            position: relative;
+            border: 2px solid #505050;
+            height: 90px;
+            background: #111;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item-delete {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: red;
+            color: white;
+            font-size: 10px;
+            border: 1px solid #FFF;
+            padding: 0 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
         /* Modais Retrô */
         .modal-overlay {
             position: fixed;
@@ -488,6 +523,65 @@
             display: none !important;
         }
 
+        /* Estilos do Calendário e Relógio Retrô */
+        .retro-clock {
+            font-family: "Courier New", monospace;
+            background: #000;
+            color: #00FF00;
+            font-size: 26px;
+            font-weight: bold;
+            padding: 15px;
+            text-align: center;
+            border: 3px inset #FFF;
+            letter-spacing: 3px;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+            background: #FFF;
+            border: 2px inset #FFF;
+        }
+
+        .calendar-table th {
+            background: #404040;
+            color: #FFF;
+            padding: 4px;
+        }
+
+        .calendar-table td {
+            border: 1px solid #CCC;
+            padding: 6px 2px;
+        }
+
+        .calendar-table td.today {
+            background: #000080;
+            color: #FFF;
+            font-weight: bold;
+        }
+
+        /* Slot de Imagem Grande */
+        .drawing-box-large {
+            border: 3px inset #FFF;
+            background: #111;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #AAA;
+            font-size: 11px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .drawing-box-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         /* Rodapé Final */
         .footer-bar {
             background: #A0A0A0;
@@ -513,21 +607,13 @@
 <body>
 
     <div class="page-container">
-        <!-- Banner Esquerdo Estilo Letreiro sem Borda -->
-        <aside class="ads-column">
-            <div class="ad-banner-box" onclick="openImageModalWithPos('adLeft')">
-                <div class="ad-header"></div>
-                <div class="ad-image-slot" id="adLeft"><span>[Clique para adicionar imagem]</span></div>
-            </div>
-        </aside>
-
         <!-- Container Principal Metálico Centralizado -->
         <div class="main-wrapper">
             <!-- Topo Metálico -->
             <header class="top-banner">
                 <div class="logo-box">PORTIFÓLIO</div>
                 <div class="site-title">ARQUIVO DE TRABALHOS ESCOLARES</div>
-                <div class="header-sticker-slot" id="headerSticker">
+                <div class="header-sticker-slot" id="headerSticker" onclick="openImageModalWithPos('header')">
                     <span>[Logo]</span>
                 </div>
                 <div>
@@ -540,14 +626,26 @@
                 <button class="btn-retro" onclick="openClassModal()">📂 Nova Turma</button>
                 <button class="btn-retro" onclick="openAttachModal()">📎 Anexar Trabalho</button>
                 <button class="btn-retro" onclick="openImageModal()">🎨 Gerenciar Imagens</button>
+                <button class="btn-retro" onclick="openGalleryPasswordModal()">🖼️ Galeria</button>
                 <button class="btn-retro" onclick="expandAllFolders()">▼ Abrir Todas</button>
                 <button class="btn-retro" onclick="collapseAllFolders()">▲ Fechar Todas</button>
             </nav>
 
             <!-- Grid Principal -->
             <div class="content-grid">
-                <!-- Sidebar Interna -->
+                <!-- Sidebar Esquerda Interna -->
                 <aside>
+                    <!-- Aba de Acessos Rápidos (E-mail, Projetos, Calendário, Relógio) -->
+                    <div class="panel-box">
+                        <div class="panel-header">⚡ Acesso Rápido</div>
+                        <div class="panel-body" style="display: flex; flex-direction: column; gap: 6px;">
+                            <button class="btn-retro" style="text-align: left;" onclick="openEmailsModal()">📧 E-mails</button>
+                            <button class="btn-retro" style="text-align: left;" onclick="openCalendarModal()">📅 Calendário</button>
+                            <button class="btn-retro" style="text-align: left;" onclick="openClockModal()">⏰ Relógio</button>
+                            <button class="btn-retro" id="btnToggleTamagotchi" style="text-align: left;" onclick="toggleTamagotchiSidebar()">👾 Pet Virtual LCD</button>
+                        </div>
+                    </div>
+
                     <div class="panel-box">
                         <div class="panel-header">🔍 Buscar Trabalhos</div>
                         <div class="panel-body search-box">
@@ -556,7 +654,7 @@
                     </div>
 
                     <div class="panel-box">
-                        <div class="panel-header"></div>
+                        <div class="panel-header">🖼️ Imagem Lateral</div>
                         <div class="panel-body">
                             <div class="drawing-box-single" id="sideImgSingle">
                                 <span>[Sem imagem definida]</span>
@@ -586,10 +684,20 @@
 
                     <!-- Poster Principal em Destaque na Parte Inferior -->
                     <div class="panel-box">
-                        <div class="panel-header"></div>
+                        <div class="panel-header">📌 Poster Principal</div>
                         <div class="panel-body" style="padding:8px;">
                             <div class="poster-box" id="mainPoster" onclick="openImageModalWithPos('poster')" style="cursor:pointer;">
                                 <span>[Poster Principal - Clique para Alterar]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espaço de Fotos integrada no Layout -->
+                    <div class="panel-box">
+                        <div class="panel-header">🖼️ Galeria em Destaque</div>
+                        <div class="panel-body">
+                            <div class="drawing-box-large" id="sideImgBig" onclick="openImageModalWithPos('sideBig')" style="cursor:pointer;">
+                                <span>[Espaço para foto grande - Clique para Alterar]</span>
                             </div>
                         </div>
                     </div>
@@ -611,13 +719,95 @@
             </footer>
         </div>
 
-        <!-- Banner Direito Estilo Letreiro sem Borda -->
-        <aside class="ads-column">
-            <div class="ad-banner-box" onclick="openImageModalWithPos('adRight')">
-                <div class="ad-header"></div>
-                <div class="ad-image-slot" id="adRight"><span>[Clique para adicionar imagem]</span></div>
+        <!-- LATERAL DIREITA: TELINHA DO MINIGAME TAMAGOTCHI -->
+        <aside class="game-sidebar">
+            <div class="tamagotchi-frame">
+                <div class="tamagotchi-header">
+                    <span>👾 PET VIRTUAL LCD</span>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 10px; color: #00FFCC;">● ONLINE</span>
+                        <button class="btn-retro" style="padding: 0 4px; font-size: 10px;" title="Recolher Pet Virtual" onclick="toggleTamagotchiSidebar()">✕</button>
+                    </div>
+                </div>
+                <div class="tamagotchi-screen-wrapper">
+                    <iframe 
+                        id="tamagotchiScreen" 
+                        class="tamagotchi-iframe" 
+                        title="Minigame Tamagotchi LCD"
+                        scrolling="no">
+                    </iframe>
+                </div>
             </div>
         </aside>
+    </div>
+
+    <!-- Modais de Pop-up da Esquerda -->
+    <!-- Pop-up E-mails -->
+    <div class="modal-overlay hidden" id="emailsModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>📧 Acesso a E-mails</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeEmailsModal()">✕</button>
+            </div>
+            <div class="modal-body" style="font-size: 12px;">
+                <p style="margin-bottom: 10px;">Acesse suas caixas de entrada:</p>
+                <ul style="list-style-type: none; padding-left: 0; display: flex; flex-direction: column; gap: 8px;">
+                    <li><a class="classic-link" href="https://mail.google.com" target="_blank">🌐 Gmail / E-mail Escolar</a></li>
+                    <li><a class="classic-link" href="https://outlook.live.com" target="_blank">🌐 Outlook / Hotmail</a></li>
+                </ul>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" class="btn-retro" onclick="closeEmailsModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Projetos de Turma -->
+    <div class="modal-overlay hidden" id="projectsModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>📁 Projetos de Turma</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeProjectsModal()">✕</button>
+            </div>
+            <div class="modal-body" style="font-size: 12px;">
+                <div id="projectsModalContent"></div>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" class="btn-retro" onclick="closeProjectsModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Calendário -->
+    <div class="modal-overlay hidden" id="calendarModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>📅 Calendário</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeCalendarModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="calendarContent"></div>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" class="btn-retro" onclick="closeCalendarModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Relógio -->
+    <div class="modal-overlay hidden" id="clockModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>⏰ Relógio Digital</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeClockModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="retro-clock" id="liveClock">00:00:00</div>
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" class="btn-retro" onclick="closeClockModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Modal Nova Turma -->
@@ -700,9 +890,8 @@
                         <label for="imagePositionSelect">Local da Imagem:</label>
                         <select id="imagePositionSelect">
                             <option value="poster">Poster Principal (Destaque Inferior)</option>
-                            <option value="adLeft">Banner Esquerdo (Letreiro)</option>
-                            <option value="adRight">Banner Direito (Letreiro)</option>
                             <option value="sideSingle">Sidebar (Lateral Única)</option>
+                            <option value="sideBig">Espaço Grande de Foto (Destaque)</option>
                             <option value="header">Topo (Logotipo)</option>
                             <option value="foot1">Rodapé - Sticker 1</option>
                             <option value="foot2">Rodapé - Sticker 2</option>
@@ -733,7 +922,1239 @@
         </div>
     </div>
 
+    <!-- Modal de Senha da Galeria -->
+    <div class="modal-overlay hidden" id="galleryPasswordModal">
+        <div class="modal-window">
+            <div class="modal-title-bar">
+                <span>🔒 Acesso Restrito - Galeria</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeGalleryPasswordModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleCheckGalleryPassword(event)">
+                    <div class="form-group">
+                        <label for="galleryPassInput">Digite a Senha para Acessar:</label>
+                        <input type="password" id="galleryPassInput" placeholder="Digite a senha..." required>
+                    </div>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button type="submit" class="btn-retro primary">Entrar</button>
+                        <button type="button" class="btn-retro" onclick="closeGalleryPasswordModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Galeria de Imagens Salvas -->
+    <div class="modal-overlay hidden" id="savedGalleryModal">
+        <div class="modal-window" style="max-width: 550px;">
+            <div class="modal-title-bar">
+                <span>🖼️ Galeria de Imagens Salvas / Histórico</span>
+                <button class="btn-retro" style="padding:0 4px;" onclick="closeSavedGalleryModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:11px; margin-bottom: 8px; color: #333;">Visualize seu histórico de imagens salvas:</p>
+                <div class="gallery-grid" id="galleryGridContainer"></div>
+                <div style="text-align: right; margin-top: 10px;">
+                    <button type="button" class="btn-retro" onclick="closeSavedGalleryModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CÓDIGO ISOLADO DO MINIGAME TAMAGOTCHI LCD TOUCHSCREEN -->
+    <template id="tamagotchiSource">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tamagotchi LCD Touchscreen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lcd-bg: #a3ad8f;
+            --lcd-bg-night: #3d4432;
+            --lcd-pixel: #181d12;
+            --lcd-pixel-ghost: rgba(24, 29, 18, 0.13);
+            --lcd-shadow: rgba(24, 29, 18, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Press Start 2P', monospace;
+            background-color: var(--lcd-bg);
+            color: var(--lcd-pixel);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .lcd-viewport {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--lcd-bg);
+            transition: background-color 0.45s ease;
+            box-shadow: inset 0 0 35px rgba(24, 29, 18, 0.32);
+        }
+
+        .lcd-viewport.night-mode {
+            background-color: var(--lcd-bg-night);
+        }
+
+        .lcd-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.16;
+            background:
+                repeating-radial-gradient(circle at 18% 48%, transparent 0, transparent 28px, #586e5c 28px, #586e5c 44px),
+                repeating-radial-gradient(circle at 82% 52%, transparent 0, transparent 32px, #586e5c 32px, #586e5c 48px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lcd-matrix {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(24, 29, 18, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 29, 18, 0.065) 1px, transparent 1px);
+            background-size: 4px 4px;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .lcd-toolbar {
+            position: relative;
+            z-index: 15;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            padding: 4px 5px;
+            background: rgba(24, 29, 18, 0.08);
+            border-bottom: 2px solid rgba(24, 29, 18, 0.22);
+        }
+
+        .lcd-toolbar.bottom-bar {
+            border-bottom: none;
+            border-top: 2px solid rgba(24, 29, 18, 0.22);
+        }
+
+        .touch-icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 3px 2px;
+            border-radius: 6px;
+            border: 1.5px solid transparent;
+            color: var(--lcd-pixel);
+            background: rgba(24, 29, 18, 0.04);
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .touch-icon-btn:active,
+        .touch-icon-btn.active {
+            background: rgba(24, 29, 18, 0.16);
+            border-color: var(--lcd-pixel);
+            transform: scale(0.95);
+        }
+
+        .touch-icon-btn.alert-pulse {
+            animation: lcdBlink 0.75s infinite alternate;
+            border-color: var(--lcd-pixel);
+        }
+
+        @keyframes lcdBlink {
+            from { opacity: 0.35; }
+            to { opacity: 1; }
+        }
+
+        .icon-label {
+            font-size: 7px;
+            letter-spacing: 0.2px;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .canvas-stage {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            touch-action: none;
+            cursor: pointer;
+        }
+
+        #lcdCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+
+        .mini-hud {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 12;
+            font-size: 7px;
+            opacity: 0.9;
+            gap: 3px;
+        }
+
+        .hud-pill {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px 4px;
+            border: 1.5px solid rgba(24, 29, 18, 0.35);
+            border-radius: 4px;
+            background: rgba(163, 173, 143, 0.55);
+        }
+
+        .food-drawer {
+            position: absolute;
+            top: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 8px;
+            padding: 8px 10px;
+            background: var(--lcd-bg);
+            border: 2px solid var(--lcd-pixel);
+            border-radius: 8px;
+            box-shadow: 3px 3px 0 var(--lcd-shadow);
+            z-index: 30;
+        }
+
+        .food-drawer.open {
+            display: flex;
+        }
+
+        .food-choice {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 8px;
+            border: 1.5px solid var(--lcd-pixel);
+            border-radius: 6px;
+            font-size: 7px;
+            background: transparent;
+            color: var(--lcd-pixel);
+            font-family: 'Press Start 2P', monospace;
+            cursor: pointer;
+        }
+
+        .food-choice:active {
+            background: var(--lcd-pixel);
+            color: var(--lcd-bg);
+        }
+
+        .lcd-toast {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            max-width: 94vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 4px 6px;
+            font-size: 7px;
+            border: 1.5px solid rgba(24, 29, 18, 0.4);
+            border-radius: 4px;
+            background: rgba(24, 29, 18, 0.08);
+            pointer-events: none;
+            z-index: 12;
+        }
+    </style>
+</head>
+<body>
+
+    <main id="lcdViewport" class="lcd-viewport" role="application" aria-label="Tela LCD Touchscreen Tamagotchi">
+        <div class="lcd-pattern"></div>
+        <div class="lcd-matrix"></div>
+
+        <!-- BARRA SUPERIOR TOUCHSCREEN -->
+        <header class="lcd-toolbar">
+            <button id="btnFood" class="touch-icon-btn" aria-label="Dar Comida">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M3 1h1v4h1V1h1v4h1V1h1v5c0 1.1-.9 2-2 2v7H4V8c-1.1 0-2-.9-2-2V1h1zm8 0c1.7 0 3 1.8 3 4v4h-2v6h-2V1h1z"/>
+                </svg>
+                <span class="icon-label">COMIDA</span>
+            </button>
+
+            <button id="btnLight" class="touch-icon-btn" aria-label="Luz e Sono">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 2a4.5 4.5 0 0 0-2.5 8.2V12h5v-1.8A4.5 4.5 0 0 0 8 2zm-2 11h4v1.5H6V13z"/>
+                </svg>
+                <span id="labelLight" class="icon-label">DORMIR</span>
+            </button>
+
+            <button id="btnBall" class="touch-icon-btn" aria-label="Brincar com Bolinha">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M4.2 4.2c2.2 2.2 2.2 5.4 0 7.6M11.8 4.2c-2.2 2.2-2.2 5.4 0 7.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+                <span class="icon-label">BOLINHA</span>
+            </button>
+
+            <button id="btnStats" class="touch-icon-btn" aria-label="Ver Status">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <rect x="2" y="8" width="2.5" height="6"/>
+                    <rect x="6.75" y="4" width="2.5" height="10"/>
+                    <rect x="11.5" y="2" width="2.5" height="12"/>
+                </svg>
+                <span class="icon-label">STATUS</span>
+            </button>
+        </header>
+
+        <!-- ÁREA INTERATIVA CENTRAL -->
+        <section id="canvasStage" class="canvas-stage">
+            <div class="mini-hud">
+                <div class="hud-pill">
+                    <span>FOME:</span>
+                    <span id="hudHunger">80%</span>
+                </div>
+                <div class="hud-pill">
+                    <span>SONO:</span>
+                    <span id="hudSleep">85%</span>
+                </div>
+                <div class="hud-pill">
+                    <span>AMOR:</span>
+                    <span id="hudLove">80%</span>
+                </div>
+            </div>
+
+            <canvas id="lcdCanvas"></canvas>
+
+            <div id="foodDrawer" class="food-drawer">
+                <button id="feedMeal" class="food-choice">
+                    <svg width="18" height="18" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M5 1h2v1h1v1h1v2h1v3H2V5h1V3h1V2h1V1zm0 5h2v2H5V6z"/>
+                    </svg>
+                    <span>REFEIÇÃO</span>
+                </button>
+                <button id="feedSnack" class="food-choice">
+                    <svg width="18" height="18" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M5 1h2v2H5V1zM3 4h6v2H3V4zM2 7h8v3H2V7z"/>
+                    </svg>
+                    <span>DOCINHO</span>
+                </button>
+            </div>
+
+            <div id="lcdToast" class="lcd-toast">TOQUE NO PET PARA CARINHO!</div>
+        </section>
+
+        <!-- BARRA INFERIOR TOUCHSCREEN -->
+        <footer class="lcd-toolbar bottom-bar">
+            <button id="btnPet" class="touch-icon-btn" aria-label="Fazer Carinho">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 14s-5.5-3.6-5.5-7.5A3.2 3.2 0 0 1 5.7 3.3c1.1 0 1.9.6 2.3 1.3.4-.7 1.2-1.3 2.3-1.3a3.2 3.2 0 0 1 3.2 3.2C13.5 10.4 8 14 8 14z"/>
+                </svg>
+                <span class="icon-label">CARINHO</span>
+            </button>
+
+            <button id="btnClean" class="touch-icon-btn" aria-label="Limpar">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M9 1h2v5h3v2H2V6h7V1zM3 9h10l-1 6H4L3 9z"/>
+                </svg>
+                <span class="icon-label">LIMPAR</span>
+            </button>
+
+            <button id="btnCure" class="touch-icon-btn" aria-label="Dar Vitamina">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2z"/>
+                </svg>
+                <span class="icon-label">ENERGIA</span>
+            </button>
+
+            <button id="btnSound" class="touch-icon-btn" aria-label="Alternar Som">
+                <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M2 6h3l4-3v10l-4-3H2V6zm9.5 2c0-1.1-.6-2-1.5-2.5v5c.9-.5 1.5-1.4 1.5-2.5zm1.5 0c0 2-1.1 3.7-2.8 4.5l-.7-1.3c1.2-.6 2-1.8 2-3.2s-.8-2.6-2-3.2l.7-1.3C11.9 4.3 13 6 13 8z"/>
+                </svg>
+                <svg id="iconSoundOff" class="hidden" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M2 6h3l4-3v10l-4-3H2V6zm9 0l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span id="labelSound" class="icon-label">SOM:ON</span>
+            </button>
+        </footer>
+    </main>
+
     <script>
+        class PiezoAudio {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+            unlock() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+            tone(freq, duration = 0.07, type = 'square', delay = 0) {
+                if (!this.enabled) return;
+                try {
+                    this.unlock();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(0.055, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) {}
+            }
+            tap() { this.tone(920, 0.045, 'square'); }
+            denied() { this.tone(320, 0.12, 'square'); }
+            eat() {
+                this.tone(523, 0.06, 'square', 0);
+                this.tone(659, 0.06, 'square', 0.07);
+                this.tone(880, 0.09, 'square', 0.14);
+            }
+            love() {
+                this.tone(987, 0.06, 'triangle', 0);
+                this.tone(1318, 0.07, 'triangle', 0.07);
+                this.tone(1567, 0.11, 'triangle', 0.14);
+            }
+            bounce() { this.tone(480, 0.045, 'square'); }
+            score() {
+                this.tone(784, 0.05, 'square', 0);
+                this.tone(1046, 0.05, 'square', 0.06);
+                this.tone(1318, 0.05, 'square', 0.12);
+                this.tone(1568, 0.12, 'square', 0.18);
+            }
+            sleepToggle() {
+                this.tone(659, 0.08, 'square', 0);
+                this.tone(440, 0.12, 'square', 0.09);
+            }
+        }
+
+        const audio = new PiezoAudio();
+
+        const PET_SPRITES = {
+            idle1: [
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010000000001000",
+                "0010111001111000",
+                "0010000000001000",
+                "0010000000001000",
+                "0001001111010000",
+                "0111111111111110",
+                "0100000000000010",
+                "0010000100000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ],
+            idle2: [
+                "0000000000000000",
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010000000001000",
+                "0010111001111000",
+                "0010000000001000",
+                "0001001111010000",
+                "1111111111111111",
+                "0100000100000010",
+                "0010000000000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ],
+            happy: [
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010010001001000",
+                "0010111011101000",
+                "0010010001001000",
+                "0010001111001000",
+                "0001001111010000",
+                "1111111111111111",
+                "0100000100000010",
+                "0010000000000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ],
+            eatOpen: [
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010010001001000",
+                "0010111011101000",
+                "0010010001001000",
+                "0010001110001000",
+                "0001001010010000",
+                "0111111111111110",
+                "0100000100000010",
+                "0010000000000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ],
+            sleep: [
+                "0000000000000000",
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010000000001000",
+                "0010111001111000",
+                "0010000000001000",
+                "0001001111010000",
+                "0111111111111110",
+                "0100000100000010",
+                "0010000000000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ],
+            sad: [
+                "0000000000000000",
+                "0000100000000000",
+                "0000110000010000",
+                "0001100000110000",
+                "0000111111100000",
+                "0001000000010000",
+                "0010110000111000",
+                "0010010001001000",
+                "0010001110001000",
+                "0001010001010000",
+                "0111111111111110",
+                "0100000100000010",
+                "0010000000000100",
+                "0001100000011000",
+                "0000101111010000",
+                "0000111001110000"
+            ]
+        };
+
+        const ITEMS = {
+            onigiri: [
+                "0000110000",
+                "0001001000",
+                "0010000100",
+                "0100000010",
+                "1000110001",
+                "1001111001",
+                "1001111001",
+                "0111111110"
+            ],
+            cake: [
+                "0000110000",
+                "0000110000",
+                "0011111100",
+                "0100000010",
+                "0111111110",
+                "1000000001",
+                "1111111111",
+                "1111111111"
+            ],
+            heart: [
+                "01100110",
+                "11111111",
+                "11111111",
+                "01111110",
+                "00111100",
+                "00011000"
+            ],
+            ball: [
+                "00111100",
+                "01100110",
+                "11011011",
+                "10100101",
+                "10100101",
+                "11011011",
+                "01100110",
+                "00111100"
+            ],
+            poop: [
+                "00001000",
+                "00011100",
+                "00111110",
+                "01111111",
+                "11111111"
+            ]
+        };
+
+        const DEFAULT_STATE = {
+            hunger: 80,
+            sleep: 85,
+            love: 80,
+            lightsOn: true,
+            hasPoop: false,
+            mealsEaten: 0
+        };
+
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem('tama_alien_v1')) || {};
+        } catch (e) {
+            saved = {};
+        }
+
+        const state = {
+            hunger: saved.hunger ?? DEFAULT_STATE.hunger,
+            sleep: saved.sleep ?? DEFAULT_STATE.sleep,
+            love: saved.love ?? DEFAULT_STATE.love,
+            lightsOn: saved.lightsOn ?? DEFAULT_STATE.lightsOn,
+            hasPoop: saved.hasPoop ?? DEFAULT_STATE.hasPoop,
+            mealsEaten: saved.mealsEaten ?? DEFAULT_STATE.mealsEaten,
+            mode: (saved.lightsOn === false) ? 'SLEEPING' : 'IDLE',
+            foodType: 'onigiri',
+            petX: 0.5,
+            petDir: 1,
+            animStep: 0,
+            actionTimer: 0,
+            particles: [],
+            ball: {
+                x: 0.25,
+                y: 0.3,
+                vx: 0.011,
+                vy: 0,
+                hits: 0
+            }
+        };
+
+        function saveState() {
+            try {
+                localStorage.setItem('tama_alien_v1', JSON.stringify({
+                    hunger: state.hunger,
+                    sleep: state.sleep,
+                    love: state.love,
+                    lightsOn: state.lightsOn,
+                    hasPoop: state.hasPoop,
+                    mealsEaten: state.mealsEaten
+                }));
+            } catch (e) {}
+        }
+
+        const viewport = document.getElementById('lcdViewport');
+        const canvasStage = document.getElementById('canvasStage');
+        const canvas = document.getElementById('lcdCanvas');
+        const ctx = canvas.getContext('2d');
+        const foodDrawer = document.getElementById('foodDrawer');
+        const lcdToast = document.getElementById('lcdToast');
+
+        const PIXEL_DARK = '#181d12';
+        const PIXEL_SHADOW = 'rgba(24, 29, 18, 0.20)';
+
+        let virtualW = 140;
+        let virtualH = 120;
+
+        function resizeCanvas() {
+            const rect = canvasStage.getBoundingClientRect();
+            const aspect = rect.width / Math.max(1, rect.height);
+            virtualH = 120;
+            virtualW = Math.max(110, Math.round(virtualH * aspect));
+            canvas.width = virtualW;
+            canvas.height = virtualH;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function showToast(text) {
+            lcdToast.textContent = text;
+        }
+
+        function updateHUD() {
+            const h = Math.round(state.hunger);
+            const s = Math.round(state.sleep);
+            const l = Math.round(state.love);
+
+            document.getElementById('hudHunger').textContent = `${h}%`;
+            document.getElementById('hudSleep').textContent = `${s}%`;
+            document.getElementById('hudLove').textContent = `${l}%`;
+
+            document.getElementById('btnFood').classList.toggle('alert-pulse', h < 30);
+            document.getElementById('btnLight').classList.toggle('alert-pulse', s < 30 && state.lightsOn);
+            document.getElementById('btnPet').classList.toggle('alert-pulse', l < 30);
+            document.getElementById('btnClean').classList.toggle('alert-pulse', state.hasPoop);
+
+            viewport.classList.toggle('night-mode', !state.lightsOn);
+            document.getElementById('labelLight').textContent = state.lightsOn ? 'DORMIR' : 'ACORDAR';
+        }
+
+        function spawnParticles(type, count, normX, normY) {
+            for (let i = 0; i < count; i++) {
+                state.particles.push({
+                    type,
+                    x: normX * virtualW + (Math.random() * 18 - 9),
+                    y: normY * virtualH + (Math.random() * 8 - 4),
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: -0.4 - Math.random() * 0.5,
+                    life: 36 + Math.floor(Math.random() * 14)
+                });
+            }
+        }
+
+        function feedPet(type) {
+            foodDrawer.classList.remove('open');
+            if (!state.lightsOn) {
+                audio.denied();
+                showToast('ACENDA A LUZ PRIMEIRO!');
+                return;
+            }
+            if (state.hunger >= 99 && type === 'onigiri') {
+                audio.denied();
+                showToast('BARRIGA JÁ ESTÁ CHEIA!');
+                return;
+            }
+
+            state.foodType = type;
+            state.mode = 'EATING';
+            state.actionTimer = 95;
+
+            if (type === 'onigiri') {
+                state.hunger = Math.min(100, state.hunger + 26);
+                state.love = Math.min(100, state.love + 4);
+                showToast('NHAM! REFEIÇÃO DELICIOSA!');
+            } else {
+                state.hunger = Math.min(100, state.hunger + 12);
+                state.love = Math.min(100, state.love + 14);
+                showToast('HUMMM! DOCINHO GOSTOSO!');
+            }
+
+            state.mealsEaten++;
+            if (state.mealsEaten >= 3) {
+                state.hasPoop = true;
+                state.mealsEaten = 0;
+            }
+
+            audio.eat();
+            updateHUD();
+            saveState();
+        }
+
+        function toggleSleepMode() {
+            foodDrawer.classList.remove('open');
+            state.lightsOn = !state.lightsOn;
+            audio.sleepToggle();
+
+            if (!state.lightsOn) {
+                state.mode = 'SLEEPING';
+                showToast('LUZ APAGADA... DORMINDO ZZZ');
+            } else {
+                state.mode = 'IDLE';
+                showToast('BOM DIA! LUZ ACESA!');
+            }
+            updateHUD();
+            saveState();
+        }
+
+        function startBallGame() {
+            foodDrawer.classList.remove('open');
+            if (!state.lightsOn) {
+                audio.denied();
+                showToast('ACENDA A LUZ PARA BRINCAR!');
+                return;
+            }
+            if (state.sleep < 15) {
+                audio.denied();
+                showToast('MUITO SONO PARA CORRER...');
+                return;
+            }
+
+            if (state.mode === 'BALL') {
+                state.mode = 'IDLE';
+                audio.tap();
+                showToast('BRINCADEIRA ENCERRADA.');
+                return;
+            }
+
+            state.mode = 'BALL';
+            state.actionTimer = 420;
+            state.ball = {
+                x: 0.22,
+                y: 0.28,
+                vx: 0.013,
+                vy: -0.01,
+                hits: 0
+            };
+            audio.tap();
+            showToast('TOQUE NA BOLINHA OU NA TELA!');
+        }
+
+        function petCreature(normX = state.petX, normY = 0.56) {
+            foodDrawer.classList.remove('open');
+            if (!state.lightsOn) {
+                showToast('SHHH... ELE ESTÁ DORMINDO.');
+                return;
+            }
+            if (state.mode === 'BALL') return;
+
+            state.mode = 'PETTING';
+            state.actionTimer = 55;
+            state.love = Math.min(100, state.love + 10);
+            audio.love();
+            spawnParticles('heart', 4, normX, normY - 0.12);
+            showToast('CARINHO RECEBIDO! ♥♥♥');
+            updateHUD();
+            saveState();
+        }
+
+        function toggleStatsScreen() {
+            foodDrawer.classList.remove('open');
+            audio.tap();
+            if (state.mode === 'STATUS') {
+                state.mode = state.lightsOn ? 'IDLE' : 'SLEEPING';
+                showToast('VOLTANDO PARA O PET.');
+            } else {
+                state.mode = 'STATUS';
+                state.actionTimer = 240;
+                showToast('STATUS DE SAÚDE DO PET');
+            }
+        }
+
+        function cleanRoom() {
+            foodDrawer.classList.remove('open');
+            if (!state.lightsOn) {
+                audio.denied();
+                showToast('ACENDA A LUZ PARA LIMPAR!');
+                return;
+            }
+            state.hasPoop = false;
+            state.love = Math.min(100, state.love + 8);
+            audio.love();
+            spawnParticles('star', 6, 0.78, 0.65);
+            showToast('TELA LIMPINHA E CHEIROSA!');
+            updateHUD();
+            saveState();
+        }
+
+        function giveEnergyBoost() {
+            foodDrawer.classList.remove('open');
+            if (!state.lightsOn) {
+                audio.denied();
+                showToast('ACENDA A LUZ PRIMEIRO!');
+                return;
+            }
+            state.mode = 'PETTING';
+            state.actionTimer = 50;
+            state.sleep = Math.min(100, state.sleep + 20);
+            state.love = Math.min(100, state.love + 8);
+            audio.score();
+            spawnParticles('star', 5, state.petX, 0.45);
+            showToast('ENERGIA RECARREGADA! +20%');
+            updateHUD();
+            saveState();
+        }
+
+        document.getElementById('btnFood').addEventListener('click', (e) => {
+            e.stopPropagation();
+            audio.tap();
+            foodDrawer.classList.toggle('open');
+        });
+        foodDrawer.addEventListener('pointerdown', (e) => e.stopPropagation());
+        foodDrawer.addEventListener('click', (e) => e.stopPropagation());
+        document.getElementById('feedMeal').addEventListener('click', (e) => {
+            e.stopPropagation();
+            feedPet('onigiri');
+        });
+        document.getElementById('feedSnack').addEventListener('click', (e) => {
+            e.stopPropagation();
+            feedPet('cake');
+        });
+        document.getElementById('btnLight').addEventListener('click', toggleSleepMode);
+        document.getElementById('btnBall').addEventListener('click', startBallGame);
+        document.getElementById('btnStats').addEventListener('click', toggleStatsScreen);
+        document.getElementById('btnPet').addEventListener('click', () => petCreature());
+        document.getElementById('btnClean').addEventListener('click', cleanRoom);
+        document.getElementById('btnCure').addEventListener('click', giveEnergyBoost);
+
+        document.getElementById('btnSound').addEventListener('click', () => {
+            audio.enabled = !audio.enabled;
+            document.getElementById('iconSoundOn').classList.toggle('hidden', !audio.enabled);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', audio.enabled);
+            document.getElementById('labelSound').textContent = audio.enabled ? 'SOM:ON' : 'SOM:OFF';
+            if (audio.enabled) audio.tap();
+        });
+
+        let lastRubTimestamp = 0;
+
+        function handleCanvasPointer(clientX, clientY, isMove = false) {
+            if (foodDrawer.classList.contains('open')) {
+                if (!isMove) foodDrawer.classList.remove('open');
+                return;
+            }
+            const rect = canvas.getBoundingClientRect();
+            const normX = (clientX - rect.left) / rect.width;
+            const normY = (clientY - rect.top) / rect.height;
+
+            if (foodDrawer.classList.contains('open') && !isMove) {
+                foodDrawer.classList.remove('open');
+                return;
+            }
+
+            if (state.mode === 'BALL') {
+                if (!isMove) {
+                    const b = state.ball;
+                    b.vy = -0.028;
+                    b.vx = (normX - b.x) * 0.06;
+                    if (Math.abs(b.vx) < 0.008) b.vx = (Math.random() > 0.5 ? 1 : -1) * 0.014;
+                    b.hits++;
+
+                    state.love = Math.min(100, state.love + 7);
+                    state.sleep = Math.max(0, state.sleep - 2);
+                    state.hunger = Math.max(0, state.hunger - 2);
+                    audio.score();
+                    spawnParticles('heart', 3, b.x, b.y);
+                    showToast(`REBATIDA #${b.hits}! AMOR +7%`);
+                    updateHUD();
+                    saveState();
+                }
+                return;
+            }
+
+            const dx = Math.abs(normX - state.petX);
+            const dy = Math.abs(normY - 0.58);
+            const now = Date.now();
+
+            if (dx < 0.25 && dy < 0.28 && now - lastRubTimestamp > 380) {
+                lastRubTimestamp = now;
+                petCreature(normX, normY);
+            }
+        }
+
+        canvasStage.addEventListener('pointerdown', (e) => {
+            handleCanvasPointer(e.clientX, e.clientY, false);
+        });
+
+        canvasStage.addEventListener('pointermove', (e) => {
+            if (e.buttons > 0 || e.pointerType === 'touch') {
+                handleCanvasPointer(e.clientX, e.clientY, true);
+            }
+        });
+
+        function drawSprite(matrix, centerX, bottomY, pixelScale, flipX = false) {
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            const startX = Math.round(centerX - (cols * pixelScale) / 2);
+            const startY = Math.round(bottomY - rows * pixelScale);
+
+            ctx.fillStyle = PIXEL_SHADOW;
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (matrix[r][c] === '1') {
+                        const col = flipX ? (cols - 1 - c) : c;
+                        ctx.fillRect(
+                            startX + col * pixelScale + 1,
+                            startY + r * pixelScale + 1,
+                            pixelScale,
+                            pixelScale
+                        );
+                    }
+                }
+            }
+
+            ctx.fillStyle = PIXEL_DARK;
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (matrix[r][c] === '1') {
+                        const col = flipX ? (cols - 1 - c) : c;
+                        ctx.fillRect(
+                            startX + col * pixelScale,
+                            startY + r * pixelScale,
+                            pixelScale,
+                            pixelScale
+                        );
+                    }
+                }
+            }
+        }
+
+        function drawLCDBar(label, value, x, y, width) {
+            ctx.fillStyle = PIXEL_DARK;
+            ctx.font = '6px "Press Start 2P", monospace';
+            ctx.fillText(label, x, y);
+
+            const barY = y + 3;
+            const barH = 8;
+            ctx.strokeStyle = PIXEL_DARK;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x, barY, width, barH);
+
+            const segments = 10;
+            const filled = Math.round((value / 100) * segments);
+            const segW = (width - 4) / segments;
+            for (let i = 0; i < filled; i++) {
+                ctx.fillRect(x + 2 + i * segW, barY + 2, Math.max(1, segW - 1.5), barH - 4);
+            }
+        }
+
+        let frameTick = 0;
+
+        function update() {
+            frameTick++;
+            if (frameTick % 20 === 0) {
+                state.animStep = (state.animStep + 1) % 2;
+            }
+
+            if (state.actionTimer > 0) {
+                state.actionTimer--;
+                if (state.actionTimer === 0 && state.mode !== 'SLEEPING') {
+                    state.mode = state.lightsOn ? 'IDLE' : 'SLEEPING';
+                }
+            }
+
+            if (state.mode === 'IDLE') {
+                if (frameTick % 3 === 0) {
+                    state.petX += state.petDir * 0.0045;
+                    if (state.petX > 0.78) {
+                        state.petX = 0.78;
+                        state.petDir = -1;
+                    } else if (state.petX < 0.22) {
+                        state.petX = 0.22;
+                        state.petDir = 1;
+                    }
+                }
+            } else if (state.mode === 'BALL') {
+                const b = state.ball;
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.0014;
+
+                if (b.x < 0.08) {
+                    b.x = 0.08;
+                    b.vx = Math.abs(b.vx);
+                    audio.bounce();
+                } else if (b.x > 0.92) {
+                    b.x = 0.92;
+                    b.vx = -Math.abs(b.vx);
+                    audio.bounce();
+                }
+
+                if (b.y < 0.16) {
+                    b.y = 0.16;
+                    b.vy = Math.abs(b.vy) * 0.8;
+                }
+
+                if (b.y > 0.76) {
+                    b.y = 0.76;
+                    b.vy = -0.023;
+                    audio.bounce();
+                }
+
+                const diffX = b.x - state.petX;
+                if (Math.abs(diffX) > 0.02) {
+                    state.petDir = diffX > 0 ? 1 : -1;
+                    state.petX += state.petDir * 0.0095;
+                }
+
+                if (Math.abs(b.x - state.petX) < 0.11 && b.y > 0.56 && b.vy > 0) {
+                    b.vy = -0.027;
+                    b.vx = (Math.random() > 0.5 ? 1 : -1) * (0.011 + Math.random() * 0.008);
+                    b.hits++;
+                    state.love = Math.min(100, state.love + 5);
+                    audio.score();
+                    spawnParticles('heart', 2, state.petX, 0.45);
+                    updateHUD();
+                }
+            }
+
+            if (state.mode === 'SLEEPING' && frameTick % 45 === 0) {
+                state.particles.push({
+                    type: 'zzz',
+                    x: state.petX * virtualW + 14,
+                    y: virtualH * 0.42,
+                    vx: 0.25,
+                    vy: -0.4,
+                    life: 55
+                });
+            }
+
+            for (let i = state.particles.length - 1; i >= 0; i--) {
+                const p = state.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                if (p.life <= 0) state.particles.splice(i, 1);
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, virtualW, virtualH);
+
+            if (state.mode === 'STATUS') {
+                const margin = Math.round(virtualW * 0.12);
+                const barW = virtualW - margin * 2;
+                drawLCDBar(`FOME ${Math.round(state.hunger)}%`, state.hunger, margin, 28, barW);
+                drawLCDBar(`SONO ${Math.round(state.sleep)}%`, state.sleep, margin, 54, barW);
+                drawLCDBar(`AMOR ${Math.round(state.love)}%`, state.love, margin, 80, barW);
+                return;
+            }
+
+            const floorY = Math.round(virtualH * 0.80);
+
+            ctx.fillStyle = PIXEL_SHADOW;
+            ctx.fillRect(8, floorY, virtualW - 16, 2);
+
+            let sprite = PET_SPRITES.idle1;
+            let jumpOffset = 0;
+
+            if (state.mode === 'SLEEPING') {
+                sprite = PET_SPRITES.sleep;
+            } else if (state.mode === 'EATING') {
+                sprite = state.animStep === 0 ? PET_SPRITES.eatOpen : PET_SPRITES.happy;
+                jumpOffset = state.animStep === 0 ? 0 : -2;
+            } else if (state.mode === 'PETTING') {
+                sprite = PET_SPRITES.happy;
+                jumpOffset = state.animStep === 0 ? -4 : 0;
+            } else if (state.mode === 'BALL') {
+                sprite = state.animStep === 0 ? PET_SPRITES.happy : PET_SPRITES.idle1;
+                jumpOffset = state.animStep === 0 ? -3 : 0;
+            } else if (state.hunger < 30 || state.sleep < 30 || state.love < 30) {
+                sprite = state.animStep === 0 ? PET_SPRITES.sad : PET_SPRITES.idle2;
+            } else {
+                sprite = state.animStep === 0 ? PET_SPRITES.idle1 : PET_SPRITES.idle2;
+            }
+
+            const petPixelX = state.petX * virtualW;
+            const petScale = 2.3;
+
+            drawSprite(sprite, petPixelX, floorY + jumpOffset, petScale, state.petDir < 0);
+
+            if (state.mode === 'EATING') {
+                const foodSprite = state.foodType === 'onigiri' ? ITEMS.onigiri : ITEMS.cake;
+                const offsetX = state.petDir >= 0 ? 22 : -22;
+                const foodScale = state.actionTimer > 45 ? 1.8 : 1.3;
+                drawSprite(foodSprite, petPixelX + offsetX, floorY - 2, foodScale);
+            }
+
+            if (state.mode === 'BALL') {
+                drawSprite(ITEMS.ball, state.ball.x * virtualW, state.ball.y * virtualH, 1.8);
+            }
+
+            if (state.hasPoop) {
+                drawSprite(ITEMS.poop, virtualW * 0.86, floorY, 2.0);
+            }
+
+            state.particles.forEach((p) => {
+                if (p.type === 'heart') {
+                    drawSprite(ITEMS.heart, p.x, p.y, 1.5);
+                } else if (p.type === 'zzz') {
+                    ctx.fillStyle = PIXEL_DARK;
+                    ctx.font = '6px "Press Start 2P", monospace';
+                    ctx.fillText('Zzz', p.x, p.y);
+                } else if (p.type === 'star') {
+                    ctx.fillStyle = PIXEL_DARK;
+                    ctx.fillRect(p.x, p.y - 2, 2, 6);
+                    ctx.fillRect(p.x - 2, p.y, 6, 2);
+                }
+            });
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        setInterval(() => {
+            if (state.mode === 'SLEEPING') {
+                state.sleep = Math.min(100, state.sleep + 4.5);
+                state.hunger = Math.max(0, state.hunger - 0.6);
+                if (state.sleep >= 100) {
+                    showToast('SONO 100%! PODE ACORDAR!');
+                }
+            } else {
+                state.hunger = Math.max(0, state.hunger - 1.2);
+                state.sleep = Math.max(0, state.sleep - 0.9);
+                state.love = Math.max(0, state.love - 1.0);
+            }
+
+            if (state.hasPoop) {
+                state.love = Math.max(0, state.love - 1.2);
+            }
+
+            updateHUD();
+            saveState();
+        }, 3000);
+
+        window.onload = function () {
+            updateHUD();
+            loop();
+        };
+    </script>
+</body>
+</html>
+    </template>
+
+    <script>
+        // Carregamento e Controle Retrátil do Minigame na Telinha Lateral Direita
+        function toggleTamagotchiSidebar() {
+            const sidebar = document.querySelector('.game-sidebar');
+            if (!sidebar) return;
+            const isCollapsed = sidebar.classList.toggle('collapsed');
+            try {
+                localStorage.setItem('tamagotchi_collapsed', isCollapsed ? '1' : '0');
+            } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const iframe = document.getElementById('tamagotchiScreen');
+            const template = document.getElementById('tamagotchiSource');
+            if (iframe && template) {
+                iframe.srcdoc = template.innerHTML;
+            }
+            try {
+                if (localStorage.getItem('tamagotchi_collapsed') === '1') {
+                    const sidebar = document.querySelector('.game-sidebar');
+                    if (sidebar) sidebar.classList.add('collapsed');
+                }
+            } catch (e) {}
+        });
+
+        // Configuração de Senha Padrão
+        const GALLERY_PASSWORD = "1234";
+
         const DEFAULT_DATA = [
             {
                 id: 'backend-2026',
@@ -754,13 +2175,18 @@
 
         let state = DEFAULT_DATA;
         let imagesState = {};
+        let savedGallery = [];
 
         // Carregamento Seguro do localStorage
         try {
             const savedState = localStorage.getItem('portfolio_metallic_data');
             if (savedState) state = JSON.parse(savedState);
+           
             const savedImages = localStorage.getItem('portfolio_images_data');
             if (savedImages) imagesState = JSON.parse(savedImages);
+
+            const savedGalleryData = localStorage.getItem('portfolio_gallery_history');
+            if (savedGalleryData) savedGallery = JSON.parse(savedGalleryData);
         } catch (e) {
             console.error("Erro ao carregar dados do localStorage:", e);
         }
@@ -778,9 +2204,17 @@
             try {
                 localStorage.setItem('portfolio_images_data', JSON.stringify(imagesState));
             } catch (e) {
-                console.error("Erro ao salvar imagens:", e);
+                console.error("Erro ao salvar imagens ativas:", e);
             }
             renderImages();
+        }
+
+        function saveGalleryHistoryData() {
+            try {
+                localStorage.setItem('portfolio_gallery_history', JSON.stringify(savedGallery));
+            } catch (e) {
+                console.error("Erro ao salvar galeria histórico:", e);
+            }
         }
 
         function formatCurrentDateTime() {
@@ -793,13 +2227,22 @@
             return `${day}/${month}/${year} às ${hours}:${minutes}`;
         }
 
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
         function renderImages() {
             const slots = {
                 poster: document.getElementById('mainPoster'),
                 sideSingle: document.getElementById('sideImgSingle'),
+                sideBig: document.getElementById('sideImgBig'),
                 header: document.getElementById('headerSticker'),
-                adLeft: document.getElementById('adLeft'),
-                adRight: document.getElementById('adRight'),
                 foot1: document.getElementById('footImg1'),
                 foot2: document.getElementById('footImg2'),
                 foot3: document.getElementById('footImg3')
@@ -817,7 +2260,7 @@
             const quickNav = document.getElementById('quickNavList');
             const searchInput = document.getElementById('searchInput');
             const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
-            
+           
             if (container) container.innerHTML = '';
             if (quickNav) quickNav.innerHTML = '';
 
@@ -831,12 +2274,12 @@
                     const qLink = document.createElement('div');
                     qLink.style.fontSize = '11px';
                     qLink.style.marginBottom = '3px';
-                    qLink.innerHTML = `<span class="classic-link" onclick="scrollToFolder('${folder.id}')">📁 ${folder.name}</span> (${folder.items.length})`;
+                    qLink.innerHTML = `<span class="classic-link" onclick="scrollToFolder('${folder.id}')">📁 ${escapeHtml(folder.name)}</span> (${folder.items.length})`;
                     quickNav.appendChild(qLink);
                 }
 
-                const filteredItems = folder.items.filter(item => 
-                    item.title.toLowerCase().includes(searchVal) || 
+                const filteredItems = folder.items.filter(item =>
+                    item.title.toLowerCase().includes(searchVal) ||
                     item.desc.toLowerCase().includes(searchVal)
                 );
 
@@ -853,7 +2296,7 @@
                         <div class="folder-header" onclick="toggleFolder('${folder.id}')">
                             <div class="folder-title">
                                 <span>${folder.collapsed ? '📁' : '📂'}</span>
-                                <span>${folder.name}</span>
+                                <span>${escapeHtml(folder.name)}</span>
                                 <span class="folder-badge">${folder.items.length} anexo(s)</span>
                             </div>
                             <div>
@@ -870,18 +2313,13 @@
                                         <div>
                                             <span class="work-type-tag">${item.type === 'link' ? '🔗 Link' : '📄 Arquivo'}</span>
                                             <div class="work-title">${escapeHtml(item.title)}</div>
-                                            <div class="work-desc">${escapeHtml(item.desc || 'Sem descrição.')}</div>
+                                            <div class="work-desc">${escapeHtml(item.desc)}</div>
                                         </div>
                                         <div>
-                                            <div class="timestamp-stamp">
-                                                🕒 Add: ${item.timestamp}
-                                            </div>
+                                            <div class="timestamp-stamp">${item.timestamp}</div>
                                             <div class="work-actions">
-                                                ${item.type === 'link' ? 
-                                                    `<a href="${escapeHtml(item.url)}" target="_blank" class="classic-link">Acessar ↗</a>` : 
-                                                    `<a href="${item.fileData || '#'}" download="${escapeHtml(item.fileName || 'arquivo')}" class="classic-link">Baixar ⬇</a>`
-                                                }
-                                                <button class="btn-retro" style="font-size:9px; color:red; padding:1px 4px;" onclick="deleteItem('${folder.id}', '${item.id}')">Excluir</button>
+                                                <a class="classic-link" href="${item.url || '#'}" target="_blank">${item.type === 'link' ? 'Abrir Link ↗' : 'Baixar/Ver ↗'}</a>
+                                                <button class="btn-retro" style="font-size:9px; padding:1px 4px; color:red;" onclick="deleteItem('${folder.id}', '${item.id}')">Excluir</button>
                                             </div>
                                         </div>
                                     </div>
@@ -893,90 +2331,199 @@
                 }
             });
 
-            const statClasses = document.getElementById('statClasses');
-            const statItems = document.getElementById('statItems');
-            if (statClasses) statClasses.textContent = state.length;
-            if (statItems) statItems.textContent = totalItems;
+            document.getElementById('statClasses').textContent = state.length;
+            document.getElementById('statItems').textContent = totalItems;
         }
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+        // Funções dos Modais de Acesso Rápido
+        function openEmailsModal() {
+            document.getElementById('emailsModal').classList.remove('hidden');
+        }
+        function closeEmailsModal() {
+            document.getElementById('emailsModal').classList.add('hidden');
         }
 
-        /* Funções de Turmas */
-        function toggleFolder(folderId) {
-            const folder = state.find(f => f.id === folderId);
-            if (folder) {
-                folder.collapsed = !folder.collapsed;
-                saveData();
+        function openProjectsModal() {
+            const container = document.getElementById('projectsModalContent');
+            if (state.length === 0) {
+                container.innerHTML = '<p style="color:#666;">Nenhum projeto registrado.</p>';
+            } else {
+                container.innerHTML = state.map(f => `
+                    <div style="margin-bottom:8px; border-bottom:1px solid #CCC; padding-bottom:4px;">
+                        <strong>📁 ${escapeHtml(f.name)}</strong> (${f.items.length} anexos)
+                    </div>
+                `).join('');
+            }
+            document.getElementById('projectsModal').classList.remove('hidden');
+        }
+        function closeProjectsModal() {
+            document.getElementById('projectsModal').classList.add('hidden');
+        }
+
+        function openCalendarModal() {
+            renderCalendar();
+            document.getElementById('calendarModal').classList.remove('hidden');
+        }
+        function closeCalendarModal() {
+            document.getElementById('calendarModal').classList.add('hidden');
+        }
+
+        function renderCalendar() {
+            const now = new Date();
+            const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let html = `<p style="text-align:center; font-weight:bold; margin-bottom:8px;">${monthNames[month]} ${year}</p>`;
+            html += `<table class="calendar-table"><thead><tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr></thead><tbody><tr>`;
+
+            for (let i = 0; i < firstDay; i++) {
+                html += `<td></td>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                if ((firstDay + day - 1) % 7 === 0 && day !== 1) {
+                    html += `</tr><tr>`;
+                }
+                const isToday = day === today ? 'class="today"' : '';
+                html += `<td ${isToday}>${day}</td>`;
+            }
+
+            html += `</tr></tbody></table>`;
+            document.getElementById('calendarContent').innerHTML = html;
+        }
+
+        let clockInterval = null;
+        function openClockModal() {
+            updateClock();
+            clockInterval = setInterval(updateClock, 1000);
+            document.getElementById('clockModal').classList.remove('hidden');
+        }
+        function closeClockModal() {
+            clearInterval(clockInterval);
+            document.getElementById('clockModal').classList.add('hidden');
+        }
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const el = document.getElementById('liveClock');
+            if (el) el.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Funções da Galeria
+        function openGalleryPasswordModal() {
+            document.getElementById('galleryPassInput').value = '';
+            document.getElementById('galleryPasswordModal').classList.remove('hidden');
+        }
+
+        function closeGalleryPasswordModal() {
+            document.getElementById('galleryPasswordModal').classList.add('hidden');
+        }
+
+        function handleCheckGalleryPassword(e) {
+            e.preventDefault();
+            const pass = document.getElementById('galleryPassInput').value;
+            if (pass === GALLERY_PASSWORD) {
+                closeGalleryPasswordModal();
+                openSavedGalleryModal();
+            } else {
+                alert('Senha incorreta! Tente novamente.');
             }
         }
 
-        function expandAllFolders() {
-            state.forEach(f => f.collapsed = false);
-            saveData();
+        function openSavedGalleryModal() {
+            renderGalleryGrid();
+            document.getElementById('savedGalleryModal').classList.remove('hidden');
         }
 
-        function collapseAllFolders() {
-            state.forEach(f => f.collapsed = true);
-            saveData();
+        function closeSavedGalleryModal() {
+            document.getElementById('savedGalleryModal').classList.add('hidden');
         }
 
+        function renderGalleryGrid() {
+            const grid = document.getElementById('galleryGridContainer');
+            grid.innerHTML = '';
+
+            if (savedGallery.length === 0) {
+                grid.innerHTML = '<p style="font-size:11px; color:#666; grid-column: 1/-1;">Nenhuma imagem salva ainda no histórico.</p>';
+                return;
+            }
+
+            savedGallery.forEach((imgSrc, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <img src="${imgSrc}" alt="Imagem Galeria ${index}">
+                    <button class="gallery-item-delete" title="Excluir da Galeria" onclick="deleteFromGallery(event, ${index})">✕</button>
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        function deleteFromGallery(e, index) {
+            e.stopPropagation();
+            if (confirm("Deseja remover esta imagem do histórico da galeria?")) {
+                savedGallery.splice(index, 1);
+                saveGalleryHistoryData();
+                renderGalleryGrid();
+            }
+        }
+
+        // Modais de Controle da Interface
         function openClassModal() {
             document.getElementById('classModal').classList.remove('hidden');
         }
 
         function closeClassModal() {
             document.getElementById('classModal').classList.add('hidden');
-            document.getElementById('classNameInput').value = '';
         }
 
         function handleCreateClass(e) {
             e.preventDefault();
             const name = document.getElementById('classNameInput').value.trim();
-            if (name) {
-                state.push({
-                    id: 'folder-' + Date.now(),
-                    name: name,
-                    collapsed: false,
-                    items: []
-                });
-                saveData();
-                closeClassModal();
-            }
+            if (!name) return;
+
+            const newClass = {
+                id: 'class-' + Date.now(),
+                name: name,
+                collapsed: false,
+                items: []
+            };
+
+            state.push(newClass);
+            saveData();
+            document.getElementById('classNameInput').value = '';
+            closeClassModal();
         }
 
-        function deleteFolder(folderId) {
-            if (confirm('Apagar esta turma?')) {
-                state = state.filter(f => f.id !== folderId);
-                saveData();
-            }
-        }
-
-        /* Funções de Anexo */
         function openAttachModal(targetFolderId = null) {
             const select = document.getElementById('attachClassSelect');
             select.innerHTML = '';
-            state.forEach(f => {
+           
+            state.forEach(folder => {
                 const opt = document.createElement('option');
-                opt.value = f.id;
-                opt.textContent = f.name;
-                if (targetFolderId && f.id === targetFolderId) opt.selected = true;
+                opt.value = folder.id;
+                opt.textContent = folder.name;
+                if (targetFolderId && folder.id === targetFolderId) opt.selected = true;
                 select.appendChild(opt);
             });
+
+            if (state.length === 0) {
+                alert('Crie uma turma antes de anexar arquivos.');
+                return;
+            }
+
             document.getElementById('attachModal').classList.remove('hidden');
         }
 
         function closeAttachModal() {
             document.getElementById('attachModal').classList.add('hidden');
-            document.getElementById('attachForm').reset();
-            toggleAttachTypeInput();
         }
 
         function toggleAttachTypeInput() {
@@ -996,64 +2543,39 @@
             const title = document.getElementById('attachTitleInput').value.trim();
             const type = document.getElementById('attachTypeSelect').value;
             const desc = document.getElementById('attachDescInput').value.trim();
-            const timestamp = formatCurrentDateTime();
-
-            const folder = state.find(f => f.id === folderId);
-            if (!folder) return;
+            let url = '';
 
             if (type === 'link') {
-                const url = document.getElementById('attachUrlInput').value.trim();
-                folder.items.push({
-                    id: 'item-' + Date.now(),
-                    title,
-                    type: 'link',
-                    url,
-                    desc,
-                    timestamp
-                });
-                saveData();
-                closeAttachModal();
+                url = document.getElementById('attachUrlInput').value.trim();
             } else {
                 const fileInput = document.getElementById('attachFileInput');
-                const file = fileInput.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(evt) {
-                        folder.items.push({
-                            id: 'item-' + Date.now(),
-                            title,
-                            type: 'file',
-                            fileName: file.name,
-                            fileData: evt.target.result,
-                            desc,
-                            timestamp
-                        });
-                        saveData();
-                        closeAttachModal();
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    alert('Selecione um arquivo para carregar.');
+                if (fileInput.files.length > 0) {
+                    url = URL.createObjectURL(fileInput.files[0]);
                 }
             }
-        }
 
-        function deleteItem(folderId, itemId) {
-            const folder = state.find(f => f.id === folderId);
-            if (folder) {
-                folder.items = folder.items.filter(i => i.id !== itemId);
+            const targetFolder = state.find(f => f.id === folderId);
+            if (targetFolder) {
+                targetFolder.items.push({
+                    id: 'item-' + Date.now(),
+                    title,
+                    type,
+                    url,
+                    desc,
+                    timestamp: formatCurrentDateTime()
+                });
                 saveData();
             }
+
+            closeAttachModal();
         }
 
-        /* Funções de Gerenciamento de Imagens */
         function openImageModal() {
             document.getElementById('imageModal').classList.remove('hidden');
         }
 
-        function openImageModalWithPos(posName) {
-            const select = document.getElementById('imagePositionSelect');
-            if (select) select.value = posName;
+        function openImageModalWithPos(pos) {
+            document.getElementById('imagePositionSelect').value = pos;
             openImageModal();
         }
 
@@ -1062,8 +2584,8 @@
         }
 
         function toggleImageSourceInput() {
-            const type = document.getElementById('imageSourceType').value;
-            if (type === 'upload') {
+            const srcType = document.getElementById('imageSourceType').value;
+            if (srcType === 'upload') {
                 document.getElementById('imgUploadGroup').classList.remove('hidden');
                 document.getElementById('imgUrlGroup').classList.add('hidden');
             } else {
@@ -1075,32 +2597,65 @@
         function handleSaveImage(e) {
             e.preventDefault();
             const pos = document.getElementById('imagePositionSelect').value;
-            const sourceType = document.getElementById('imageSourceType').value;
+            const srcType = document.getElementById('imageSourceType').value;
 
-            if (sourceType === 'url') {
+            if (srcType === 'url') {
                 const url = document.getElementById('imageUrlInput').value.trim();
                 if (url) {
                     imagesState[pos] = url;
+                    if (!savedGallery.includes(url)) savedGallery.push(url);
+                    saveGalleryHistoryData();
                     saveImagesData();
                     closeImageModal();
                 }
             } else {
                 const fileInput = document.getElementById('imageFileInput');
-                const file = fileInput.files[0];
-                if (file) {
+                if (fileInput.files.length > 0) {
                     const reader = new FileReader();
                     reader.onload = function(evt) {
-                        imagesState[pos] = evt.target.result;
+                        const dataUrl = evt.target.result;
+                        imagesState[pos] = dataUrl;
+                        if (!savedGallery.includes(dataUrl)) savedGallery.push(dataUrl);
+                        saveGalleryHistoryData();
                         saveImagesData();
                         closeImageModal();
                     };
-                    reader.readAsDataURL(file);
+                    reader.readAsDataURL(fileInput.files[0]);
                 }
             }
         }
 
-        function filterContent() {
-            render();
+        function toggleFolder(folderId) {
+            const folder = state.find(f => f.id === folderId);
+            if (folder) {
+                folder.collapsed = !folder.collapsed;
+                saveData();
+            }
+        }
+
+        function expandAllFolders() {
+            state.forEach(f => f.collapsed = false);
+            saveData();
+        }
+
+        function collapseAllFolders() {
+            state.forEach(f => f.collapsed = true);
+            saveData();
+        }
+
+        function deleteFolder(folderId) {
+            if (confirm('Tem certeza que deseja apagar esta turma?')) {
+                state = state.filter(f => f.id !== folderId);
+                saveData();
+            }
+        }
+
+        function deleteItem(folderId, itemId) {
+            const folder = state.find(f => f.id === folderId);
+            if (folder) {
+                folder.items = folder.items.filter(i => i.id !== itemId);
+                saveData();
+            }
         }
 
         function scrollToFolder(folderId) {
@@ -1108,8 +2663,12 @@
             if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Renderização inicial
+        function filterContent() {
+            render();
+        }
+
+        // Renderização Inicial
         render();
     </script>
 </body>
-</html>file:///C:/Back%20End-2%20ano/3%20Trimestre/portif%C3%B3lio5.html
+</html>
