@@ -623,7 +623,7 @@
 
             <!-- Navegação Centralizada -->
             <nav class="nav-bar">
-                <button class="btn-retro" onclick="openClassModal()">📂 Nova Turma</button>
+                <button class="btn-retro" onclick="openClassModal()">📂 Nova Matéria</button>
                 <button class="btn-retro" onclick="openAttachModal()">📎 Anexar Trabalho</button>
                 <button class="btn-retro" onclick="openImageModal()">🎨 Gerenciar Imagens</button>
                 <button class="btn-retro" onclick="openGalleryPasswordModal()">🖼️ Galeria</button>
@@ -654,7 +654,7 @@
                     </div>
 
                     <div class="panel-box">
-                        <div class="panel-header">🖼️ Imagem Lateral</div>
+                        <div class="panel-header"></div>
                         <div class="panel-body">
                             <div class="drawing-box-single" id="sideImgSingle">
                                 <span>[Sem imagem definida]</span>
@@ -666,13 +666,13 @@
                     <div class="panel-box">
                         <div class="panel-header">📊 Estatísticas</div>
                         <div class="panel-body" style="font-size:11px;">
-                            <p style="margin-bottom:4px;">Turmas: <strong id="statClasses">0</strong></p>
+                            <p style="margin-bottom:4px;">Matérias <strong id="statClasses">0</strong></p>
                             <p>Anexos: <strong id="statItems">0</strong></p>
                         </div>
                     </div>
 
                     <div class="panel-box">
-                        <div class="panel-header">📌 Turmas Rápidas</div>
+                        <div class="panel-header">📌 Matérias Rápidas</div>
                         <div class="panel-body" id="quickNavList"></div>
                     </div>
                 </aside>
@@ -684,7 +684,7 @@
 
                     <!-- Poster Principal em Destaque na Parte Inferior -->
                     <div class="panel-box">
-                        <div class="panel-header">📌 Poster Principal</div>
+                        <div class="panel-header"></div>
                         <div class="panel-body" style="padding:8px;">
                             <div class="poster-box" id="mainPoster" onclick="openImageModalWithPos('poster')" style="cursor:pointer;">
                                 <span>[Poster Principal - Clique para Alterar]</span>
@@ -694,7 +694,7 @@
 
                     <!-- Espaço de Fotos integrada no Layout -->
                     <div class="panel-box">
-                        <div class="panel-header">🖼️ Galeria em Destaque</div>
+                        <div class="panel-header"></div>
                         <div class="panel-body">
                             <div class="drawing-box-large" id="sideImgBig" onclick="openImageModalWithPos('sideBig')" style="cursor:pointer;">
                                 <span>[Espaço para foto grande - Clique para Alterar]</span>
@@ -706,7 +706,7 @@
 
             <!-- Galeria do Rodapé -->
             <div class="footer-gallery">
-                <span style="font-size:10px; font-weight:bold;">STICKERS:</span>
+                <span style="font-size:10px; font-weight:bold;"></span>
                 <div class="footer-img-slot" id="footImg1" onclick="openImageModalWithPos('foot1')" style="cursor:pointer;"><span>[Img 1]</span></div>
                 <div class="footer-img-slot" id="footImg2" onclick="openImageModalWithPos('foot2')" style="cursor:pointer;"><span>[Img 2]</span></div>
                 <div class="footer-img-slot" id="footImg3" onclick="openImageModalWithPos('foot3')" style="cursor:pointer;"><span>[Img 3]</span></div>
@@ -723,7 +723,7 @@
         <aside class="game-sidebar">
             <div class="tamagotchi-frame">
                 <div class="tamagotchi-header">
-                    <span>👾 PET VIRTUAL LCD</span>
+                    <span>D2</span>
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <span style="font-size: 10px; color: #00FFCC;">● ONLINE</span>
                         <button class="btn-retro" style="padding: 0 4px; font-size: 10px;" title="Recolher Pet Virtual" onclick="toggleTamagotchiSidebar()">✕</button>
@@ -814,13 +814,13 @@
     <div class="modal-overlay hidden" id="classModal">
         <div class="modal-window">
             <div class="modal-title-bar">
-                <span>➕ Criar Nova Turma</span>
+                <span>➕ Criar Nova Matéria </span>
                 <button class="btn-retro" style="padding:0 4px;" onclick="closeClassModal()">✕</button>
             </div>
             <div class="modal-body">
                 <form onsubmit="handleCreateClass(event)">
                     <div class="form-group">
-                        <label for="classNameInput">Nome da Turma:</label>
+                        <label for="classNameInput">Nome da Matéria:</label>
                         <input type="text" id="classNameInput" placeholder="Ex: BackEnd 2026" required>
                     </div>
                     <div style="text-align: right; margin-top: 10px;">
@@ -842,7 +842,7 @@
             <div class="modal-body">
                 <form id="attachForm" onsubmit="handleCreateAttach(event)">
                     <div class="form-group">
-                        <label for="attachClassSelect">Selecione a Turma:</label>
+                        <label for="attachClassSelect">Selecione a Matéria:</label>
                         <select id="attachClassSelect" required></select>
                     </div>
                     <div class="form-group">
